@@ -1,0 +1,28 @@
+@api = http://localhost:3000
+@id = 2
+
+### Estado de la API y de la base de datos
+GET {{api}}/health
+
+### Consultar todas las tareas
+GET {{api}}/api/tareas
+
+### Crear una tarea
+POST {{api}}/api/tareas
+Content-Type: application/json
+
+{
+  "titulo": "Tarea de prueba"
+}
+
+### Actualizar una tarea (usa un ID devuelto por la API)
+PUT {{api}}/api/tareas/{{id}}
+Content-Type: application/json
+
+{
+  "titulo": "Revisar despliegue",
+  "completada": true
+}
+
+### Eliminar una tarea
+DELETE {{api}}/api/tareas/{{id}}

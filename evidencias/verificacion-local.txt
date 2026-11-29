@@ -1,0 +1,22 @@
+TaskFlow U4 · Verificación local · 28 de noviembre de 2026
+
+Node.js 24.22.3, MongoDB 7.0.26 local con autenticación, Vite 8.3.8.
+Frontend: npm run test:unit -- --run (1 prueba aprobada) y npm run build (correcto).
+API: npm test (2 pruebas aprobadas).
+Operaciones verificadas: CRUD, restauración, CORS, concurrencia, /health y persistencia
+tras reiniciar la API. El usuario readWrite sobre taskflow recibió código 13 al intentar
+leer otra base.
+Importación JSON: primera pasada importó 2 tareas con sus IDs originales. La segunda
+detectó las 2 ya existentes.
+Respaldo: mongodump con permiso de lectura sobre taskflow y mongorestore con readWrite
+sobre taskflow_restore. Se compararon 2 documentos y coincidieron todos sus campos.
+Chromium: carga, creación, eliminación, Deshacer, recarga y acceso directo a /about.
+
+Mediciones locales
+- GET /api/tareas, 30 peticiones secuenciales con 2 tareas en MongoDB y precalentamiento.
+  Mediana 1.79 ms, p95 3.54 ms, 0 errores.
+- Largest Contentful Paint: 124 ms, una navegación en Chromium sin caché previa,
+  vista de 390 × 844, sin limitar CPU ni red.
+
+Estas mediciones corresponden al entorno local. En producción se repetirán con las
+URLs de Railway y Netlify y se registrarán las condiciones de medición.
